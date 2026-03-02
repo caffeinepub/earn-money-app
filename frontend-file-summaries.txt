@@ -1,0 +1,16 @@
+{
+  "frontend/src/index.css": "Global stylesheet defining the bold energetic EarnHub theme with deep dark backgrounds, gold/amber and emerald-green OKLCH color tokens, Montserrat/Inter fonts, and custom animations (float-up-fade, pulse-gold, slide-in-up, pop-in, shimmer).",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Montserrat display font, gold/emerald/surface color tokens, custom box shadows (gold glow, emerald glow, card), and animation keyframes for reward pop and glow pulse effects.",
+  "frontend/src/hooks/useQueries.ts": "Central React Query hooks file encapsulating all backend operations: user profile (get/save), balance, tasks (get/complete), leaderboard, and individual user profile lookups with proper query invalidation.",
+  "frontend/src/components/AnimatedCounter.tsx": "Smooth animated number counter component using requestAnimationFrame with easeOutQuart easing, accepting target value, duration, prefix/suffix, and className props.",
+  "frontend/src/components/RewardPopup.tsx": "Full-screen overlay reward celebration popup showing animated coin icon with particle effects and earned amount, auto-dismissing after 2 seconds.",
+  "frontend/src/components/LoginButton.tsx": "Login/logout button using Internet Identity hook with gold gradient styling, loading spinner, and query cache clearing on logout.",
+  "frontend/src/components/ProfileSetupModal.tsx": "First-time user profile setup modal with name input form, validation, and save mutation — prevents dismissal until profile is saved.",
+  "frontend/src/components/AuthGuard.tsx": "Authentication guard wrapping protected content; shows login landing page for unauthenticated users, loading states, and triggers ProfileSetupModal for new users.",
+  "frontend/src/components/Layout.tsx": "App shell with sticky header (logo, nav links, balance display, user avatar, login button), main content outlet, and footer with caffeine.ai attribution.",
+  "frontend/src/components/TaskCard.tsx": "Reusable task card displaying title, description, reward badge, and complete button with gold/emerald theming and visual distinction for completed vs available states.",
+  "frontend/src/pages/Dashboard.tsx": "Dashboard page with hero banner, animated balance counter, stats grid (balance + total earned + quick actions), account info panel, and CTA to browse tasks.",
+  "frontend/src/pages/Tasks.tsx": "Tasks page listing available and session-completed tasks in a grid, handling task completion with reward popup feedback and per-task loading states.",
+  "frontend/src/pages/Leaderboard.tsx": "Leaderboard page showing top 10 earners with podium visualization for top 3, per-row user profile resolution, current user highlighting in emerald, and rank badge display.",
+  "frontend/src/App.tsx": "Root app component with TanStack Router setup (Dashboard, Tasks, Leaderboard routes), ThemeProvider (dark mode), AuthGuard, Layout wrapper, and Sonner toaster."
+}

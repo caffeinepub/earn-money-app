@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "App to help users earn money",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Bold gold coin logo mark with a lightning bolt, dark background, glossy finish (earnhub-logo.dim_256x256.png)\n- Wide hero banner with abstract golden particles and light rays on a deep dark background, energetic and premium feel (earnhub-hero.dim_1200x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-dashboard-page-showing-the-user-s-current-balance-total-earned-and-a-summary-of-recently-completed-tasks",
+      "title": "Build a dashboard page showing the user's current balance, total earned, and a summary of recently completed tasks.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-tasks-page-listing-all-available-earning-tasks-each-task-card-shows-the-title-description-and-reward-amount-users-can-click-complete-to-earn-the-reward-which-updates-their-balance-immediately",
+      "title": "Build a Tasks page listing all available earning tasks. Each task card shows the title, description, and reward amount. Users can click 'Complete' to earn the reward, which updates their balance immediately.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-leaderboard-page-showing-the-top-10-users-ranked-by-total-earnings",
+      "title": "Build a Leaderboard page showing the top 10 users ranked by total earnings.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-bold-energetic-visual-theme-using-deep-black-backgrounds-vivid-gold-amber-and-emerald-green-accents-sharp-modern-typography-and-card-based-layouts-animate-balance-counters-and-reward-pop-ups-to-reinforce-the-earning-feeling-enforce-the-theme-consistently-across-all-pages",
+      "title": "Apply a bold, energetic visual theme using deep black backgrounds, vivid gold/amber and emerald-green accents, sharp modern typography, and card-based layouts. Animate balance counters and reward pop-ups to reinforce the 'earning' feeling. Enforce the theme consistently across all pages.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-use-a-custom-app-logo-and-a-hero-banner-for-the-landing-home-section",
+      "title": "Generate and use a custom app logo and a hero banner for the landing/home section.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Earn money app - core functionality for users to earn money",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create a backend actor that manages user accounts with a balance, supports tasks/offers users can complete to earn points/coins, and stores completed task records per user.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Earn Money App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

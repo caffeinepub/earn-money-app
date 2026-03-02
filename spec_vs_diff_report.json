@@ -1,0 +1,87 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-01T17:31:54.827Z",
+  "summary": "The implementation covers the majority of requirements. REQ-1 through REQ-6 are largely implemented, but several specific acceptance criteria have gaps: the backend lacks task deactivation support, the dashboard does not show the 5 most recently completed tasks with timestamps, and completed task history is tracked client-side per session rather than persistently queried from the backend. The generated image assets are referenced but not confirmable as present in the diff.",
+  "missing_requirements": [
+    {
+      "requirement": "Admin can deactivate tasks (REQ-1 AC: Admin can add or deactivate tasks)",
+      "reason": "The backend exposes createTask for admins but there is no deactivateTask or equivalent method visible in backend/main.mo. Tasks do not have an active/inactive flag and no deactivation endpoint is shown.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Dashboard lists the 5 most recently completed tasks with reward amounts and timestamps (REQ-2 AC)",
+      "reason": "The Dashboard page shows balance and total earned but there is no section displaying the 5 most recently completed tasks with reward amounts and timestamps. The backend has no endpoint returning completed task history with timestamps, and Dashboard.tsx does not query or render such a list.",
+      "evidence": [
+        "frontend/src/pages/Dashboard.tsx",
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "requirement": "Already-completed tasks are marked as done and cannot be repeated across sessions (REQ-3 AC)",
+      "reason": "Completed task tracking is done via local React state (useState<Set>) which resets on page reload. The backend stores completedTasks per user but there is no query to load previously completed task IDs into the frontend on page load, so tasks can be re-completed after a session refresh.",
+      "evidence": [
+        "frontend/src/pages/Tasks.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Both images (earnhub-logo.dim_256x256.png and earnhub-hero.dim_1200x400.png) are served from frontend/public/assets/generated",
+      "reason": "The image files themselves are not present in the diff as added files. The diff notes 'Omitted files due to limits: added=4' which may include them, but based on available evidence the actual image assets cannot be confirmed as present.",
+      "evidence": [
+        "frontend/src/components/AuthGuard.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "ProfileSetupModal requiring a display name before accessing the app",
+      "reason": "The build request does not mention a mandatory profile setup flow or display name requirement. A blocking modal forcing name entry before app access was not specified.",
+      "evidence": [
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/AuthGuard.tsx"
+      ]
+    },
+    {
+      "description": "Podium visualization for top 3 leaderboard entries",
+      "reason": "The build request only asks for a top-10 leaderboard list with rank, username/principal, and total earned. A special podium or visual distinction for top-3 was not specified.",
+      "evidence": [
+        "frontend/src/pages/Leaderboard.tsx",
+        "frontend-file-summaries.txt"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AnimatedCounter.tsx",
+    "frontend/src/components/AuthGuard.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/RewardPopup.tsx",
+    "frontend/src/components/TaskCard.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/Leaderboard.tsx",
+    "frontend/src/pages/Tasks.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "EarnHub Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build dashboard page displaying user balance, total earned, and recently completed tasks",
+      "acceptanceCriteria": [
+        "Dashboard displays current balance prominently",
+        "Shows total lifetime earnings",
+        "Lists the 5 most recently completed tasks with reward amounts and timestamps",
+        "Data is fetched from the backend via React Query"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create dashboard page component that displays current balance, total lifetime earnings, and a list of the 5 most recent completed tasks. Use React Query hooks to fetch balance data from the backend. Display the generated logo from frontend/public/assets/generated/earnhub-logo.dim_256x256.png in the header and the hero banner from frontend/public/assets/generated/earnhub-hero.dim_1200x400.png at the top of the dashboard. Apply the bold energetic theme with deep black backgrounds, vivid gold/amber and emerald-green accents. Implement animated counter effect for balance display."
+        },
+        {
+          "path": "frontend/src/hooks/useGetBalance.ts",
+          "operation": "create",
+          "description": "Create custom React Query hook that fetches the current user's balance by calling actor.getBalance(). Handle loading and error states. Ensure the hook requires authentication via the authorization component."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCompletedTasks.ts",
+          "operation": "create",
+          "description": "Create custom React Query hook that fetches the user's completed task history. Since the backend interface doesn't expose a direct completed tasks endpoint, this hook should derive completed tasks from available data or prepare for future backend expansion. Handle loading and error states appropriately."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build Tasks page listing available earning tasks with completion capability",
+      "acceptanceCriteria": [
+        "All active tasks are listed as cards",
+        "Each card shows task title, description, and coin/point reward value",
+        "A 'Complete Task' button calls the backend and credits the reward",
+        "Already-completed tasks are marked as done and cannot be repeated",
+        "Balance on the dashboard updates after task completion"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Tasks.tsx",
+          "operation": "create",
+          "description": "Create tasks page component that displays all available earning tasks as cards. Each card shows task title, description, and reward amount using the bold energetic theme. Include a 'Complete Task' button that calls the completeTask mutation. Mark already-completed tasks as done and disable their completion buttons. Use React Query to fetch tasks via getTasks() backend capability."
+        },
+        {
+          "path": "frontend/src/hooks/useGetTasks.ts",
+          "operation": "create",
+          "description": "Create custom React Query hook that fetches all available tasks by calling actor.getTasks(). Return task list with id, title, description, and reward fields. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/hooks/useCompleteTask.ts",
+          "operation": "create",
+          "description": "Create custom React Query mutation hook that calls actor.completeTask(taskId) to mark a task as completed and credit the reward. Invalidate balance and tasks queries after successful completion to trigger UI updates. Include optimistic updates and show animated reward pop-up feedback using the energetic theme (gold/amber accents)."
+        },
+        {
+          "path": "frontend/src/components/TaskCard.tsx",
+          "operation": "create",
+          "description": "Create reusable task card component that displays a single task with title, description, reward amount, and completion button. Apply card-based layout with deep black background and gold/amber accents. Show visual distinction for completed vs available tasks. Accept task object and completion handler as props."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build Leaderboard page showing top 10 users ranked by total earnings",
+      "acceptanceCriteria": [
+        "Leaderboard lists top 10 earners with rank, username/principal, and total earned",
+        "Current user's rank is highlighted",
+        "Data is fetched from the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Leaderboard.tsx",
+          "operation": "create",
+          "description": "Create leaderboard page component that displays top 10 users ranked by total earnings. Show rank number, username (from user profile), and balance for each entry. Highlight the current user's entry with emerald-green accent. Use the bold energetic theme with gold accents for top ranks. Fetch data via React Query hook calling getLeaderboard() backend capability."
+        },
+        {
+          "path": "frontend/src/hooks/useGetLeaderboard.ts",
+          "operation": "create",
+          "description": "Create custom React Query hook that fetches leaderboard data by calling actor.getLeaderboard(). Return array of LeaderboardEntry objects with principal and balance. Handle loading and error states. For each principal, fetch the associated user profile to display names instead of raw principal IDs."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply bold energetic visual theme with deep black backgrounds, vivid gold/amber and emerald-green accents, sharp modern typography, and animated feedback",
+      "acceptanceCriteria": [
+        "All pages use the same color palette (dark background, gold/amber and green accents)",
+        "Typography is consistent and modern throughout",
+        "Balance and reward values are visually prominent",
+        "Animated counter or pop-up feedback appears when a task is completed",
+        "No page deviates from the established theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global stylesheet to define the bold energetic theme with deep black backgrounds (#000000 or #0a0a0a), vivid gold/amber (#FFA500, #FFD700, #FFC107) and emerald-green (#10B981, #059669) accent colors. Configure modern sharp typography (e.g., Inter, Poppins, or Montserrat) with appropriate font weights. Define CSS custom properties for theme colors to ensure consistency across all components."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme configuration to include custom color palette for the energetic theme: deep black as background colors, gold/amber and emerald-green as accent colors. Configure custom font family for sharp modern typography. Add animation utilities for counter effects and reward pop-ups."
+        },
+        {
+          "path": "frontend/src/components/AnimatedCounter.tsx",
+          "operation": "create",
+          "description": "Create animated counter component that smoothly counts up to a target number with easing animation. Use this component for displaying balance and reward values with visual prominence. Apply gold/amber text color and large font size. Accept target value and duration as props."
+        },
+        {
+          "path": "frontend/src/components/RewardPopup.tsx",
+          "operation": "create",
+          "description": "Create reward pop-up component that displays animated feedback when a task is completed. Show the reward amount with a celebratory animation (e.g., fade-in, scale-up, confetti effect). Use gold/amber accents and emerald-green highlights. Auto-dismiss after a few seconds."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component that wraps all pages with consistent navigation, header, and theme application. Include the generated logo from frontend/public/assets/generated/earnhub-logo.dim_256x256.png in the navigation bar. Apply deep black background and ensure all child pages inherit the theme. Use the authorization component to display login/logout controls and wire navigation links for Dashboard, Tasks, and Leaderboard pages. Register routes in App.tsx for these pages wrapped with Layout and AuthGuard. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register routes for Dashboard (/), Tasks (/tasks), and Leaderboard (/leaderboard) pages using React Router. Wrap all routes with the Layout component and AuthGuard to enforce authentication. Set Dashboard as the default landing page."
+        },
+        {
+          "path": "frontend/src/components/AuthGuard.tsx",
+          "operation": "create",
+          "description": "Create authentication guard component that wraps protected routes and ensures users are logged in before accessing application data. Show a login prompt or redirect to login if not authenticated. Use the authorization component to check authentication status. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using the authorization component's useInternetIdentity hook. Handle login, logout, and clear operations. On logout, clear all cached application data using queryClient.clear(). Show appropriate button text based on authentication and login status. Apply theme styling with gold/amber accents. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom React Query hook that fetches the current user's profile by calling actor.getCallerUserProfile(). Use the authorization component to ensure proper actor dependency handling and prevent profile setup modal flashing. Return custom state that reflects actor loading state correctly. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom React Query mutation hook that saves the current user's profile by calling actor.saveCallerUserProfile(profile). Invalidate the user profile query after successful save. Handle errors gracefully and display appropriate feedback to the user."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create profile setup modal component that prompts first-time users to enter their name. Show this modal only when isAuthenticated is true, profile is not loading, profile query is fetched, and userProfile is null. Include form validation and submit handler that calls the save profile mutation. Apply the energetic theme styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Generate and use custom app logo and hero banner for landing/home section",
+      "acceptanceCriteria": [
+        "Logo is displayed in the navigation bar",
+        "Hero banner is displayed on the main landing section of the dashboard",
+        "Both images are served from frontend/public/assets/generated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Wire the generated logo image from frontend/public/assets/generated/earnhub-logo.dim_256x256.png into the navigation bar of the Layout component. Ensure the logo is displayed prominently and consistently across all pages that use this layout."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Wire the generated hero banner image from frontend/public/assets/generated/earnhub-hero.dim_1200x400.png into the hero/landing section at the top of the Dashboard page. Display it as a full-width banner with appropriate aspect ratio and styling that matches the energetic theme."
+        }
+      ]
+    }
+  ]
+}

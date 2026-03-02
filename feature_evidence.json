@@ -1,0 +1,110 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-dashboard-page-showing-the-user-s-current-balance-total-earned-and-a-summary-of-recently-completed-tasks",
+      "featureTitle": "Build a dashboard page showing the user's current balance, total earned, and a summary of recently completed tasks.",
+      "files": [
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-tasks-page-listing-all-available-earning-tasks-each-task-card-shows-the-title-description-and-reward-amount-users-can-click-complete-to-earn-the-reward-which-updates-their-balance-immediately",
+      "featureTitle": "Build a Tasks page listing all available earning tasks. Each task card shows the title, description, and reward amount. Users can click 'Complete' to earn the reward, which updates their balance immediately.",
+      "files": [
+        "frontend/src/components/TaskCard.tsx",
+        "frontend/src/pages/Tasks.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-leaderboard-page-showing-the-top-10-users-ranked-by-total-earnings",
+      "featureTitle": "Build a Leaderboard page showing the top 10 users ranked by total earnings.",
+      "files": [
+        "frontend/src/pages/Leaderboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-bold-energetic-visual-theme-using-deep-black-backgrounds-vivid-gold-amber-and-emerald-green-accents-sharp-modern-typography-and-card-based-layouts-animate-balance-counters-and-reward-pop-ups-to-reinforce-the-earning-feeling-enforce-the-theme-consistently-across-all-pages",
+      "featureTitle": "Apply a bold, energetic visual theme using deep black backgrounds, vivid gold/amber and emerald-green accents, sharp modern typography, and card-based layouts. Animate balance counters and reward pop-ups to reinforce the 'earning' feeling. Enforce the theme consistently across all pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AnimatedCounter.tsx",
+        "frontend/src/components/AuthGuard.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/RewardPopup.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-use-a-custom-app-logo-and-a-hero-banner-for-the-landing-home-section",
+      "featureTitle": "Generate and use a custom app logo and a hero banner for the landing/home section.",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

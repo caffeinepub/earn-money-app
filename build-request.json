@@ -1,0 +1,137 @@
+{
+  "kind": "build_request",
+  "title": "Earn Money App — Core Platform",
+  "projectName": "EarnHub",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend actor that manages user accounts with a balance, supports tasks/offers users can complete to earn points/coins, and stores completed task records per user.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a app earn money"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can be registered with a unique principal-based identity",
+        "Backend stores each user's current coin/point balance",
+        "A list of available earning tasks (title, description, reward amount) can be queried",
+        "Users can mark a task as completed and receive the reward added to their balance",
+        "Completed task history is stored per user",
+        "Admin can add or deactivate tasks"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a dashboard page showing the user's current balance, total earned, and a summary of recently completed tasks.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a app earn money"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays current balance prominently",
+        "Shows total lifetime earnings",
+        "Lists the 5 most recently completed tasks with reward amounts and timestamps",
+        "Data is fetched from the backend via React Query"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a Tasks page listing all available earning tasks. Each task card shows the title, description, and reward amount. Users can click 'Complete' to earn the reward, which updates their balance immediately.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a app earn money"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All active tasks are listed as cards",
+        "Each card shows task title, description, and coin/point reward value",
+        "A 'Complete Task' button calls the backend and credits the reward",
+        "Already-completed tasks are marked as done and cannot be repeated",
+        "Balance on the dashboard updates after task completion"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a Leaderboard page showing the top 10 users ranked by total earnings.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a app earn money"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Leaderboard lists top 10 earners with rank, username/principal, and total earned",
+        "Current user's rank is highlighted",
+        "Data is fetched from the backend"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a bold, energetic visual theme using deep black backgrounds, vivid gold/amber and emerald-green accents, sharp modern typography, and card-based layouts. Animate balance counters and reward pop-ups to reinforce the 'earning' feeling. Enforce the theme consistently across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages use the same color palette (dark background, gold/amber and green accents)",
+        "Typography is consistent and modern throughout",
+        "Balance and reward values are visually prominent",
+        "Animated counter or pop-up feedback appears when a task is completed",
+        "No page deviates from the established theme"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Generate and use a custom app logo and a hero banner for the landing/home section.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo is displayed in the navigation bar",
+        "Hero banner is displayed on the main landing section of the dashboard",
+        "Both images are served from frontend/public/assets/generated"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in a single Motoko actor (backend/main.mo)",
+    "Do not use external databases or third-party APIs",
+    "Immutable frontend paths must not be modified"
+  ],
+  "nonGoals": [
+    "Real money or cryptocurrency transfers",
+    "Payment gateway integration",
+    "Email or SMS notifications",
+    "Mobile app version",
+    "Social login (other than Internet Identity)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Bold gold coin logo mark with a lightning bolt, dark background, glossy finish (earnhub-logo.dim_256x256.png)",
+      "Wide hero banner with abstract golden particles and light rays on a deep dark background, energetic and premium feel (earnhub-hero.dim_1200x400.png)"
+    ],
+    "edits": []
+  }
+}
